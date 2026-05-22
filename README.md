@@ -4,21 +4,22 @@
 
 ## Screenshots
 
+
 <p align="center">
-
-  <img src="./screenshots/1.JPG" width="800" alt="Screenshot 1" />
-  <img src="./screenshots/2.JPG" width="800" alt="Screenshot 2" />
-  <img src="./screenshots/3.JPG" width="800" alt="Screenshot 3" />
-  <img src="./screenshots/4.JPG" width="800" alt="Screenshot 4" />
-  <img src="./screenshots/5.JPG" width="800" alt="Screenshot 5" />
-  <img src="./screenshots/6.JPG" width="800" alt="Screenshot 6" />
-  <img src="./screenshots/7.JPG" width="800" alt="Screenshot 7" />
-  <img src="./screenshots/8.JPG" width="800" alt="Screenshot 8" />
-  <img src="./screenshots/9.JPG" width="800" alt="Screenshot 9" />
-  <img src="./screenshots/10.JPG" width="800" alt="Screenshot 10" />
-  <img src="./screenshots/11.JPG" width="800" alt="Screenshot 11" />
-
+  <a href="./screenshots/1.JPG">⬅ Prev</a> |
+  <a href="./screenshots/2.JPG">1</a> |
+  <a href="./screenshots/3.JPG">2</a> |
+  <a href="./screenshots/4.JPG">3</a> |
+  <a href="./screenshots/5.JPG">4</a> |
+  <a href="./screenshots/6.JPG">5</a> |
+  <a href="./screenshots/7.JPG">6</a> |
+  <a href="./screenshots/8.JPG">7</a> |
+  <a href="./screenshots/9.JPG">8</a> |
+  <a href="./screenshots/10.JPG">9</a> |
+  <a href="./screenshots/11.JPG">10</a> |
+  <a href="./screenshots/11.JPG">Next ➡</a>
 </p>
+
 Acadify is an AI-assisted education platform built with Next.js + Firebase. It includes an **AI Quiz Lab** that generates multiple-choice quizzes from PDF content using a **local Ollama instance**, with **real-time streaming progress**, quiz **timers**, and **PDF export**.
 
 This README is designed to be a **single source of truth** for future documentation generation. It captures architecture, flows, configuration, and operational practices.
