@@ -1,5 +1,4 @@
-
-                                                                  # Acadify
+# Acadify: From PDFs to Smart Quizzes with AI
 ---
 
 <p align="center">
