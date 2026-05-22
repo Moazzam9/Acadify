@@ -1,8 +1,6 @@
 
-# Acadify
+                                                                  # Acadify
 ---
-
-## Screenshots
 
 <p align="center">
 
