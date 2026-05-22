@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Acadify Brand Palette - Professional Education */
+    --background: 210 40% 98.5%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Logo Deep Blue */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    
+    /* Logo Teal */
+    --secondary: 162 72% 46%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 210 40% 95%;
+    --muted-foreground: 215 25% 40%;
+    
+    /* Logo Mint */
+    --accent: 164 71% 57%;
+    --accent-foreground: 222 47% 11%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 162 72% 46%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 1.25rem;
+
+    /* Professional Soft Shadows */
+    --clay-shadow-outer: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 8px 10px -6px rgba(37, 99, 235, 0.08);
+    --clay-shadow-inner-light: inset 2px 2px 4px rgba(255,255,255,0.8);
+    --clay-shadow-inner-dark: inset -2px -2px 4px rgba(0,0,0,0.02);
+  }
+
+  .dark {
+    /* Refined Midnight Navy Background matching logo depth */
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Vibrant Trust Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 4%;
+    
+    /* Vibrant Progress Teal */
+    --secondary: 162 72% 48%;
+    --secondary-foreground: 222 47% 4%;
+    
+    --muted: 217 32% 10%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Mint Accent */
+    --accent: 164 71% 52%;
+    --accent-foreground: 222 47% 4%;
+    
+    --destructive: 0 84% 45%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 162 72% 42%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 217 32% 14%;
+    --input: 217 32% 14%;
+    --ring: 217 91% 60%;
+
+    --clay-shadow-outer: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+    --clay-shadow-inner-light: inset 1px 1px 2px rgba(255,255,255,0.03);
+    --clay-shadow-inner-dark: inset -2px -2px 4px rgba(0,0,0,0.5);
+  }
+}
+
+@layer components {
+  .clay-card {
+    @apply bg-card border-none rounded-[1.5rem] transition-shadow duration-300;
+    box-shadow: var(--clay-shadow-outer), var(--clay-shadow-inner-light), var(--clay-shadow-inner-dark);
+  }
+
+  .clay-button {
+    @apply relative overflow-hidden transition-all duration-200 active:scale-95 rounded-xl font-semibold;
+    box-shadow: 0 4px 14px 0 rgba(0,0,0,0.1);
+  }
+
+  .clay-button-primary {
+    @apply clay-button bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  .clay-button-secondary {
+    @apply clay-button bg-secondary text-secondary-foreground hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/20;
+  }
+
+  .clay-input {
+    @apply bg-background border border-border rounded-xl px-4 h-11 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all;
+  }
+
+  .clay-badge {
+    @apply rounded-full px-3 py-0.5 font-bold text-[10px] uppercase tracking-wider;
+    border: 1px solid currentColor;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight text-foreground/90;
+  }
+}

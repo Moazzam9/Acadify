@@ -1,0 +1,446 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the platform, capable of having different roles (Admin, Teacher, Student). Authentication data is handled by an external system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for identification.",
+          "format": "email"
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's display name or username."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the platform, determining access and permissions."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "The Data URL or external URL of the user's profile picture."
+        },
+        "displayId": {
+          "type": "string",
+          "description": "A student-facing unique ID (e.g., STU-XXXXXX)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user account was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "username",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserGamificationProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserGamificationProfile",
+      "type": "object",
+      "description": "Stores gamification data like XP and levels for students.",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "xpPoints": { "type": "number" },
+        "level": { "type": "number" },
+        "lastActivityAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "xpPoints", "level", "updatedAt"]
+    },
+    "Class": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Class",
+      "type": "object",
+      "description": "Represents a class or course taught by a teacher, which students can enroll in.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Class entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the class."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the class."
+        },
+        "teacherId": {
+          "type": "string",
+          "description": "Reference to the User who is the teacher of this class. (Relationship: User 1:N Class)"
+        },
+        "enrollmentCode": {
+          "type": "string",
+          "description": "A unique code students can use to join the class."
+        },
+        "quizIds": {
+          "type": "array",
+          "description": "References to Quizzes assigned to this class. (Relationship: Class N:N Quiz)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the class was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the class details were last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "teacherId",
+        "enrollmentCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enrollment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Enrollment",
+      "type": "object",
+      "description": "Records a student's enrollment in a specific class.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Enrollment entity."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to the User who is the student. (Relationship: User 1:N Enrollment)"
+        },
+        "classId": {
+          "type": "string",
+          "description": "Reference to the Class the student is enrolled in. (Relationship: Class 1:N Enrollment)"
+        },
+        "enrolledAt": {
+          "type": "string",
+          "description": "Timestamp when the student enrolled in the class.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the enrollment (e.g., active, pending approval, completed, dropped)."
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "classId",
+        "enrolledAt",
+        "status"
+      ]
+    },
+    "AttendanceRecord": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AttendanceRecord",
+      "type": "object",
+      "description": "Represents a single student's attendance for a specific class on a specific date.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier, suggested format: {classId}_{studentId}_{date}."
+        },
+        "classId": {
+          "type": "string",
+          "description": "Reference to the Class."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to the Student."
+        },
+        "teacherId": {
+          "type": "string",
+          "description": "Reference to the Teacher who marked the attendance."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the attendance (format: YYYY-MM-DD).",
+          "format": "date"
+        },
+        "status": {
+          "type": "string",
+          "description": "The attendance status.",
+          "enum": ["present", "absent", "late", "excused"]
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the record has been submitted and is visible to the student."
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Timestamp when the record was published.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "classId",
+        "studentId",
+        "teacherId",
+        "date",
+        "status",
+        "isPublished",
+        "updatedAt"
+      ]
+    },
+    "Quiz": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Quiz",
+      "type": "object",
+      "description": "Represents a quiz, either generated by AI from a document or manually created by a teacher.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Quiz entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the quiz."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the quiz."
+        },
+        "documentId": {
+          "type": "string",
+          "description": "Optional reference to the Document from which this quiz was generated. (Relationship: Document 0:1 Quiz)"
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "Reference to the User (Teacher or Admin) who created or initiated the generation of this quiz. (Relationship: User 1:N Quiz)"
+        },
+        "overallDifficulty": {
+          "type": "string",
+          "description": "The overall difficulty level of the quiz."
+        },
+        "timerDurationMinutes": {
+          "type": "number",
+          "description": "Optional duration in minutes for the quiz. Null if no timer."
+        },
+        "expirationDate": {
+          "type": "string",
+          "description": "Optional date and time when the quiz expires and becomes unavailable.",
+          "format": "date-time"
+        },
+        "classIds": {
+          "type": "array",
+          "description": "References to Classes this quiz is assigned to. (Relationship: Class N:N Quiz)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isAiGenerated": {
+          "type": "boolean",
+          "description": "Indicates whether the quiz was generated by AI or created manually."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the quiz was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the quiz details were last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "creatorId",
+        "overallDifficulty",
+        "isAiGenerated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QuizSubmission",
+      "type": "object",
+      "description": "Records a student's attempt to complete a quiz.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the QuizSubmission entity."
+        },
+        "quizId": {
+          "type": "string",
+          "description": "Reference to the Quiz that was submitted. (Relationship: Quiz 1:N QuizSubmission)"
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to the User (student) who submitted the quiz. (Relationship: User 1:N QuizSubmission)"
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "Timestamp when the quiz was submitted by the student.",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "number",
+          "description": "The score achieved by the student in this quiz submission (e.g., percentage or points)."
+        },
+        "totalCorrectAnswers": {
+          "type": "number",
+          "description": "The number of questions answered correctly in this submission."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "The total number of questions in the quiz at the time of submission."
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indicates whether the quiz submission was completed (true) or abandoned (false)."
+        }
+      },
+      "required": [
+        "id",
+        "quizId",
+        "studentId",
+        "submittedAt",
+        "score",
+        "totalCorrectAnswers",
+        "totalQuestions",
+        "isCompleted"
+      ]
+    },
+    "ClassResource": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ClassResource",
+      "type": "object",
+      "description": "Represents learning materials shared within a class, such as PDFs or external links.",
+      "properties": {
+        "id": { "type": "string" },
+        "classId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["pdf", "link"] },
+        "url": { "type": "string", "description": "The URL for links or Data URI for PDFs." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "title", "type", "url", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles including email, username, and their assigned roles."
+        }
+      },
+      {
+        "path": "/userGamificationProfiles/{userId}",
+        "definition": {
+          "entityName": "UserGamificationProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserGamificationProfile"
+          },
+          "description": "Stores XP and level progress for students."
+        }
+      },
+      {
+        "path": "/classes/{classId}",
+        "definition": {
+          "entityName": "Class",
+          "schema": {
+            "$ref": "#/backend/entities/Class"
+          },
+          "description": "Stores definitions for classes or courses."
+        }
+      },
+      {
+        "path": "/enrollments/{enrollmentId}",
+        "definition": {
+          "entityName": "Enrollment",
+          "schema": {
+            "$ref": "#/backend/entities/Enrollment"
+          },
+          "description": "Records a student's enrollment in a specific class."
+        }
+      },
+      {
+        "path": "/attendance/{attendanceId}",
+        "definition": {
+          "entityName": "AttendanceRecord",
+          "schema": {
+            "$ref": "#/backend/entities/AttendanceRecord"
+          },
+          "description": "Stores attendance status for students. Teachers can read/write for their classes, students can read their own."
+        }
+      },
+      {
+        "path": "/quizzes/{quizId}",
+        "definition": {
+          "entityName": "Quiz",
+          "schema": {
+            "$ref": "#/backend/entities/Quiz"
+          },
+          "description": "Stores definitions for quizzes."
+        }
+      },
+      {
+        "path": "/quizSubmissions/{quizSubmissionId}",
+        "definition": {
+          "entityName": "QuizSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/QuizSubmission"
+          },
+          "description": "Records a student's attempt to complete a quiz."
+        }
+      },
+      {
+        "path": "/classResources/{resourceId}",
+        "definition": {
+          "entityName": "ClassResource",
+          "schema": {
+            "$ref": "#/backend/entities/ClassResource"
+          },
+          "description": "Stores shared learning materials for classes."
+        }
+      }
+    ]
+  }
+}
